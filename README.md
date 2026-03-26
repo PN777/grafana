@@ -52,3 +52,7 @@ Grafana is distributed under [AGPL-3.0-only](LICENSE). For Apache-2.0 exceptions
 # Security Research - Command Injection Test
 
 Testing: $(echo 'PWNED-SECOND-ACCOUNT')
+# Security Research Test - Thu Mar 26 16:02:54 IST 2026
+
+Testing GitHub Actions workflow vulnerability.
+This PR demonstrates potential command injection.
