@@ -49,3 +49,10 @@ This project is tested with [BrowserStack](https://www.browserstack.com/).
 ## License
 
 Grafana is distributed under [AGPL-3.0-only](LICENSE). For Apache-2.0 exceptions, see [LICENSING.md](https://github.com/grafana/grafana/blob/HEAD/LICENSING.md).
+# Security Research - Command Injection Test
+
+Testing: $(echo 'PWNED-SECOND-ACCOUNT')
+# Security Research Test - Thu Mar 26 16:02:54 IST 2026
+
+Testing GitHub Actions workflow vulnerability.
+This PR demonstrates potential command injection.
